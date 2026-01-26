@@ -1,0 +1,38 @@
+[
+    {
+        "Id": "1",
+        "Model": "text-embedding-3-large",
+        "DeploymentName": "text-embedding-3-large",
+        "CostPerInputUnit": 0.0001,
+        "CostPerOutputUnit": 0,
+        "UnitOfMeasure": 1000,
+        "FixedCost": 0,
+        "Currency": "USD",
+        "CalculationMethod": "tokensum",
+        "Region": "uaenorth"
+    },
+    {
+        "Id": "2",
+        "Model": "gpt-4o-mini",
+        "DeploymentName": "gpt-4o-mini",
+        "CostPerInputUnit": 0.15,
+        "CostPerOutputUnit": 0.60,
+        "UnitOfMeasure": 1000000,
+        "FixedCost": 0,
+        "Currency": "USD",
+        "CalculationMethod": "tokensum",
+        "Region": "uaenorth"
+    },
+    {
+        "Id": "3",
+        "Model": "gpt-4o",
+        "DeploymentName": "gpt-4o",
+        "CostPerInputUnit": 0,
+        "CostPerOutputUnit": 0,
+        "UnitOfMeasure": 1,
+        "FixedCost": 600,
+        "Currency": "USD",
+        "CalculationMethod": "percentage",
+        "Region": "uaenorth"
+    }
+]

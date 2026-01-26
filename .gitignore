@@ -1,0 +1,9 @@
+*.exe
+/environments/dev.tfvars
+/.terraform
+/.terraform.lock.hcl
+.terraform-version
+.terraform.tfstate.lock.info
+terraform.tfstate
+terraform.tfstate.backup
+tfvars/aigateway-dev.tfvars
