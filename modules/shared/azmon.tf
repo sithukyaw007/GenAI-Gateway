@@ -4,14 +4,14 @@
 #-------------------------------
 
 module "log_analytics_workspace" {
-  source              = "Azure/avm-res-operationalinsights-workspace/azurerm"
-  version             = "0.4.2"
-  location            = var.location
-  name                = "law-${var.application_name}-${var.environment}-${var.location_shortcode}-01"
-  resource_group_name = var.resourceGroupName
+  source                                             = "Azure/avm-res-operationalinsights-workspace/azurerm"
+  version                                            = "0.4.2"
+  location                                           = var.location
+  name                                               = "law-${var.application_name}-${var.environment}-${var.location_shortcode}-01"
+  resource_group_name                                = var.resourceGroupName
   log_analytics_workspace_internet_ingestion_enabled = true
-  log_analytics_workspace_internet_query_enabled = true
-  tags                = var.tags
+  log_analytics_workspace_internet_query_enabled     = true
+  tags                                               = var.tags
 }
 
 #-------------------------------

@@ -17,8 +17,8 @@ module "content_safety" {
   custom_subdomain_name = "cs-${var.application_name}-${var.environment}-${var.location_shortcode}-01"
   private_endpoints = {
     endpoint1 = {
-      name       = "pe-cs-${var.application_name}-${var.environment}-${var.location_shortcode}-01"
-      subnet_resource_id  = var.privateEndpointSubnetId
+      name               = "pe-cs-${var.application_name}-${var.environment}-${var.location_shortcode}-01"
+      subnet_resource_id = var.privateEndpointSubnetId
       private_dns_zone_resource_ids = [
         var.private_dns_zone_ids.cognitive
       ]

@@ -28,13 +28,13 @@ module "apim" {
   }
 
   # VNet integration settings for internal network access
-  virtual_network_type      = local.api_management_vnet_type
-  virtual_network_subnet_id = var.apimSubnetId
+  virtual_network_type          = local.api_management_vnet_type
+  virtual_network_subnet_id     = var.apimSubnetId
   public_network_access_enabled = true
   private_endpoints = {
     endpoint1 = {
-      name                      = "pe-apim-${var.application_name}-${var.environment}-${var.location_shortcode}-01"
-      subnet_resource_id        = var.privateEndpointSubnetId
+      name               = "pe-apim-${var.application_name}-${var.environment}-${var.location_shortcode}-01"
+      subnet_resource_id = var.privateEndpointSubnetId
       # Link to the private DNS zone we created
       private_dns_zone_resource_ids = [
         var.private_dns_zone_ids.apim
@@ -492,7 +492,7 @@ resource "azapi_resource" "api_law_diagnostic" {
 # Local file output for subscription cost configuration
 resource "local_file" "subscription_costs" {
   filename = "${path.module}/../../references/lookups/subscription_cost_quota.json"
-  content  = jsonencode([
+  content = jsonencode([
     for sub in var.apim_subscriptions_config : {
       Subscription     = azurerm_api_management_subscription.subscriptions[sub.name].subscription_id
       SubscriptionName = sub.displayName

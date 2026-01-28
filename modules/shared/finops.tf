@@ -28,17 +28,17 @@ resource "azapi_resource" "pricing_table" {
         name        = "PRICING_CL"
         description = "OpenAI models pricing table for ${module.log_analytics_workspace.resource_id}"
         columns = [
-          { name = "TimeGenerated", type = "datetime" },     # Timestamp of the pricing record
-          { name = "Id", type = "string" },                  # Unique identifier for the pricing entry
-          { name = "Model", type = "string" },               # Model name (e.g., gpt-4, gpt-35-turbo)
-          { name = "DeploymentName", type = "string" },      # AOAI deployment name
-          { name = "CostPerInputUnit", type = "real" },      # Cost per input token/unit
-          { name = "CostPerOutputUnit", type = "real" },     # Cost per output token/unit
-          { name = "UnitOfMeasure", type = "int" },          # Number of tokens per unit (e.g., 1000)
-          { name = "FixedCost", type = "real" },             # Any fixed costs associated with the model
-          { name = "Currency", type = "string" },            # Currency code (e.g., USD)
-          { name = "CalculationMethod", type = "string" },   # Method used for cost calculation
-          { name = "Region", type = "string" }               # Azure region for the deployment
+          { name = "TimeGenerated", type = "datetime" },   # Timestamp of the pricing record
+          { name = "Id", type = "string" },                # Unique identifier for the pricing entry
+          { name = "Model", type = "string" },             # Model name (e.g., gpt-4, gpt-35-turbo)
+          { name = "DeploymentName", type = "string" },    # AOAI deployment name
+          { name = "CostPerInputUnit", type = "real" },    # Cost per input token/unit
+          { name = "CostPerOutputUnit", type = "real" },   # Cost per output token/unit
+          { name = "UnitOfMeasure", type = "int" },        # Number of tokens per unit (e.g., 1000)
+          { name = "FixedCost", type = "real" },           # Any fixed costs associated with the model
+          { name = "Currency", type = "string" },          # Currency code (e.g., USD)
+          { name = "CalculationMethod", type = "string" }, # Method used for cost calculation
+          { name = "Region", type = "string" }             # Azure region for the deployment
         ]
       }
       # Interactive retention period of 2 years
@@ -65,10 +65,10 @@ resource "azapi_resource" "subscription_quota_table" {
         name        = "SUBSCRIPTION_QUOTA_CL"
         description = "APIM subscriptions quota table for ${module.log_analytics_workspace.resource_id}"
         columns = [
-          { name = "TimeGenerated", type = "datetime" },   # Timestamp of the quota record
-          { name = "Subscription", type = "string" },      # APIM subscription identifier
-          { name = "CostQuota", type = "real" },           # Allocated cost quota amount
-          { name = "Currency", type = "string" }           # Currency code (e.g., USD)
+          { name = "TimeGenerated", type = "datetime" }, # Timestamp of the quota record
+          { name = "Subscription", type = "string" },    # APIM subscription identifier
+          { name = "CostQuota", type = "real" },         # Allocated cost quota amount
+          { name = "Currency", type = "string" }         # Currency code (e.g., USD)
         ]
       }
       # Interactive retention period of 2 years

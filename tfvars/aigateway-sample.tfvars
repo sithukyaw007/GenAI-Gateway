@@ -79,7 +79,7 @@ apim_api_config = [
     version_set_name                 = ""
     backend_id                       = "compass-backend"
     backend_msi_auth = {
-      enabled  = false
+      enabled = false
     }
     usage_limits = {
       enabled            = true
@@ -90,36 +90,36 @@ apim_api_config = [
     enableEntraIdAuth = false
     # Enable Content Safety policy fragment for this API
     content_safety = {
-      enabled     = false
+      enabled = false
     }
   },
   {
-  name                             = "doc-intel-api"
-  display_name                     = "Document Intelligence API"
-  path                             = "documentintelligence"
-  spec_type                        = "DocumentIntelligence"
-  protocols                        = ["https"]
-  service_url                      = ""
-  subscription_required            = true
-  subscription_key_parameter_names = { header = "api-key", query = "subscription-key" }
-  revision                         = "1"
-  version                          = ""
-  version_set_name                 = ""
-  backend_id                       = "doc-intel-backend"
-  backend_msi_auth = {
+    name                             = "doc-intel-api"
+    display_name                     = "Document Intelligence API"
+    path                             = "documentintelligence"
+    spec_type                        = "DocumentIntelligence"
+    protocols                        = ["https"]
+    service_url                      = ""
+    subscription_required            = true
+    subscription_key_parameter_names = { header = "api-key", query = "subscription-key" }
+    revision                         = "1"
+    version                          = ""
+    version_set_name                 = ""
+    backend_id                       = "doc-intel-backend"
+    backend_msi_auth = {
       enabled  = true
       resource = "https://cognitiveservices.azure.com"
+    }
+    enableEntraIdAuth = true
   }
-  enableEntraIdAuth = true
- }
 ]
 
 # APIM products configuration (supports multiple linked APIs via linked_apis)
 apim_products_config = [
   {
-    name        = "platinum"
-    displayName = "Platinum Product"
-    linked_apis = ["ai-inference-api","doc-intel-api","compass-api"]
+    name              = "platinum"
+    displayName       = "Platinum Product"
+    linked_apis       = ["ai-inference-api", "doc-intel-api", "compass-api"]
     enableEntraIdAuth = false
     usage_limits = {
       enabled            = true
@@ -131,9 +131,9 @@ apim_products_config = [
     }
   },
   {
-    name        = "gold"
-    displayName = "Gold Product"
-    linked_apis = ["ai-inference-api","doc-intel-api","compass-api"]
+    name              = "gold"
+    displayName       = "Gold Product"
+    linked_apis       = ["ai-inference-api", "doc-intel-api", "compass-api"]
     enableEntraIdAuth = true
     usage_limits = {
       enabled            = true
@@ -145,9 +145,9 @@ apim_products_config = [
     }
   },
   {
-    name        = "silver"
-    displayName = "Silver Product"
-    linked_apis = ["ai-inference-api","doc-intel-api","compass-api"]
+    name              = "silver"
+    displayName       = "Silver Product"
+    linked_apis       = ["ai-inference-api", "doc-intel-api", "compass-api"]
     enableEntraIdAuth = true
     usage_limits = {
       enabled            = true
@@ -208,7 +208,7 @@ apim_backends_config = [
     protocol = "http"
   },
   {
-    name = "compass-backend"
+    name     = "compass-backend"
     url      = "<COMPASS_BACKEND_URL>"
     protocol = "http"
   },

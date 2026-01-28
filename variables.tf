@@ -74,7 +74,7 @@ variable "apim_api_config" {
     name                  = string
     display_name          = string
     path                  = string
-    spec_type             = string # OpenAPI spec type (e.g., swagger, openapi)
+    spec_type             = string       # OpenAPI spec type (e.g., swagger, openapi)
     protocols             = list(string) # Supported protocols: http, https
     service_url           = string
     subscription_required = bool
@@ -134,7 +134,7 @@ variable "apim_products_config" {
   type = list(object({
     name              = string
     displayName       = string
-    linked_apis       = list(string) # List of API names to include in this product
+    linked_apis       = list(string)          # List of API names to include in this product
     enableEntraIdAuth = optional(bool, false) # Enable Azure AD authentication
 
     # Product-level usage limits and quotas
@@ -167,7 +167,7 @@ variable "apim_backends_config" {
 
     # Azure AI Foundry integration - mutually exclusive with 'url'
     ai_foundry = optional(object({
-      backend_type   = string
+      backend_type    = string
       subscription_id = string
       resource_group  = string
       name            = string

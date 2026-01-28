@@ -65,24 +65,24 @@ locals {
         try(b.url, null) != null ? b.url :
         # Priority 2: Construct URL from AI Foundry resource if specified
         try(b.ai_foundry.name, null) != null ?
-          (
-            # DocumentIntelligence backend type uses different endpoint format
-            try(b.ai_foundry.backend_type, null) == "DocumentIntelligence" ?
-              # Use raw endpoint + "/documentintelligence/" (no domain suffix replacement, no trim)
-              format("%sdocumentintelligence/", data.azapi_resource.ai_foundry[k].output.properties.endpoint) :
-              # Default (AzureAI and others): Replace suffix and append /models
-              format(
-                "%s/models",
-                trimsuffix(
-                  replace(
-                    data.azapi_resource.ai_foundry[k].output.properties.endpoint,
-                    "cognitiveservices.azure.com",
-                    "services.ai.azure.com"
-                  ),
-                  "/"
-                )
-              )
-          ) :
+        (
+          # DocumentIntelligence backend type uses different endpoint format
+          try(b.ai_foundry.backend_type, null) == "DocumentIntelligence" ?
+          # Use raw endpoint + "/documentintelligence/" (no domain suffix replacement, no trim)
+          format("%sdocumentintelligence/", data.azapi_resource.ai_foundry[k].output.properties.endpoint) :
+          # Default (AzureAI and others): Replace suffix and append /models
+          format(
+            "%s/models",
+            trimsuffix(
+              replace(
+                data.azapi_resource.ai_foundry[k].output.properties.endpoint,
+                "cognitiveservices.azure.com",
+                "services.ai.azure.com"
+              ),
+              "/"
+            )
+          )
+        ) :
         # No URL could be determined
         null
       ),

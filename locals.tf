@@ -78,7 +78,7 @@ locals {
 
   # Private DNS zone names for Azure Private Link endpoints
   private_dns_zones = {
-    "apim"      = "privatelink.azure-api.net"          # API Management private link
+    "apim"      = "privatelink.azure-api.net"               # API Management private link
     "cognitive" = "privatelink.cognitiveservices.azure.com" # Cognitive Services private link
   }
 

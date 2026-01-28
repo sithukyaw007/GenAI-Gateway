@@ -95,9 +95,9 @@ variable "apim_api_config" {
   description = "Configuration for APIM APIs"
   type = list(object({
     # Basic API identification
-    name         = string       # Internal API name (used by products to reference via api_name)
-    display_name = string       # Friendly name displayed in the portal
-    path         = string       # Public base path for the API
+    name         = string # Internal API name (used by products to reference via api_name)
+    display_name = string # Friendly name displayed in the portal
+    path         = string # Public base path for the API
 
     # API specification type - determines the OpenAPI spec to use
     # Supported types: AIFoundryAzureAI, AIFoundryOpenAI, PassThrough, DocumentIntelligence, Compass
@@ -197,7 +197,7 @@ variable "apim_products_config" {
   type = list(object({
     name              = string
     displayName       = string
-    linked_apis       = list(string)         # List of API names to link to this product
+    linked_apis       = list(string)          # List of API names to link to this product
     enableEntraIdAuth = optional(bool, false) # Enable Entra ID authentication for this product
 
     # Usage limits for product-level rate limiting and quota management
