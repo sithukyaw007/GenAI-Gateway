@@ -242,6 +242,16 @@ resource "azurerm_role_assignment" "ai_foundry_user" {
 # Dynamic creation of APIs from configuration
 # Only creates APIs with valid spec types matching local.api_spec_map
 #-------------------------------
+resource "azurerm_api_management_api_version_set" "version_sets" {
+  for_each = local.api_version_sets
+
+  name                = each.key
+  api_management_name = module.apim.name
+  resource_group_name = var.resourceGroupName
+  display_name        = each.key
+  versioning_scheme   = "Segment"
+}
+
 resource "azurerm_api_management_api" "apis" {
   for_each = {
     for name, cfg in local.apim_apis :
@@ -260,6 +270,9 @@ resource "azurerm_api_management_api" "apis" {
   path                  = try(each.value.path, each.key)
   protocols             = try(each.value.protocols, ["https"])
   subscription_required = try(each.value.subscription_required, true)
+  service_url           = length(trimspace(try(each.value.service_url, ""))) > 0 ? each.value.service_url : null
+  version               = length(trimspace(try(each.value.version, ""))) > 0 ? each.value.version : null
+  version_set_id        = length(trimspace(try(each.value.version_set_name, ""))) > 0 ? azurerm_api_management_api_version_set.version_sets[each.value.version_set_name].id : null
 
   subscription_key_parameter_names {
     header = try(each.value.subscription_key_parameter_names.header, "apim-key")

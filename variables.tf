@@ -92,7 +92,7 @@ variable "apim_api_config" {
 
     # Managed Identity authentication to backend services
     backend_msi_auth = optional(object({
-      enabled  = bool
+      enabled  = optional(bool, true)
       resource = optional(string) # Resource URI for the managed identity token
     }))
 
@@ -135,7 +135,7 @@ variable "apim_products_config" {
     name              = string
     displayName       = string
     linked_apis       = list(string)          # List of API names to include in this product
-    enableEntraIdAuth = optional(bool, false) # Enable Azure AD authentication
+    enableEntraIdAuth = optional(bool, true) # Enable Azure AD authentication
 
     # Product-level usage limits and quotas
     usage_limits = optional(object({
@@ -144,6 +144,7 @@ variable "apim_products_config" {
       token_quota        = optional(number)
       token_quota_period = optional(string)
       cost_quota         = optional(number) # Cost-based quota limit
+      cost_currency      = optional(string, "USD") # Currency for cost_quota
     }))
   }))
 }

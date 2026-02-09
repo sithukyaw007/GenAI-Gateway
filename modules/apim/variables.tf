@@ -124,7 +124,7 @@ variable "apim_api_config" {
 
     # Managed identity authentication for backend calls
     backend_msi_auth = optional(object({
-      enabled  = bool
+      enabled  = optional(bool, true)
       resource = optional(string) # Resource URI for the managed identity token
     }))
 
@@ -198,7 +198,7 @@ variable "apim_products_config" {
     name              = string
     displayName       = string
     linked_apis       = list(string)          # List of API names to link to this product
-    enableEntraIdAuth = optional(bool, false) # Enable Entra ID authentication for this product
+    enableEntraIdAuth = optional(bool, true) # Enable Entra ID authentication for this product
 
     # Usage limits for product-level rate limiting and quota management
     usage_limits = optional(object({
@@ -207,6 +207,7 @@ variable "apim_products_config" {
       token_quota        = optional(number)
       token_quota_period = optional(string) # Daily | Weekly | Monthly | Yearly
       cost_quota         = optional(number)
+      cost_currency      = optional(string, "USD")
     }))
   }))
   default = []

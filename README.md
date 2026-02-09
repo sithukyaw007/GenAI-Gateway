@@ -327,6 +327,8 @@ apim_api_config = [
   }
   }
 ]
+
+> Note: `backend_msi_auth.enabled` defaults to `true` if omitted. Set it to `false` per API to disable managed identity auth.
 ```
 
 **Supported API Spec Types:**
@@ -359,6 +361,8 @@ apim_products_config = [
   }
   }
 ]
+
+> Note: `enableEntraIdAuth` defaults to `true` if omitted. Set it to `false` per product to disable Entra ID auth.
 ```
 
 ### Backend Configuration

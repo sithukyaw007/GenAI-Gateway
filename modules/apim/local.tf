@@ -121,6 +121,12 @@ locals {
   # Normalized APIs map keyed by API name for easy lookup
   apim_apis = { for a in var.apim_api_config : a.name => a }
 
+  # Version sets keyed by version_set_name for APIs that opt in
+  api_version_sets = {
+    for a in var.apim_api_config : a.version_set_name => a
+    if length(trimspace(try(a.version_set_name, ""))) > 0
+  }
+
   # Extract Document Intelligence API configuration (first match only)
   # Used for special handling of Document Intelligence specific resources
   document_intelligence_api = {

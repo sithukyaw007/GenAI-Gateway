@@ -67,25 +67,24 @@ resource "azapi_resource" "content_safety_blocklist" {
 
 ########################################
 # Content Safety Blocklist Items (Currently Disabled)
-# TODO: Re-enable when Terraform azapi provider supports this resource type
-# This resource would create individual blocklist items with pattern matching
+# Creates individual blocklist items with pattern matching
 ########################################
-# resource "azapi_resource" "content_safety_blocklist_item" {
-#   for_each  = local.blocklist_items
-#   type      = "Microsoft.CognitiveServices/accounts/raiBlocklists/raiBlocklistItems@2025-06-01"
-#   # Generate unique name using MD5 hash of the pattern (truncated to 12 chars)
-#   name      = format("item-%s", substr(md5(each.value.pattern), 0, 12))
-#   parent_id = azapi_resource.content_safety_blocklist[each.value.name].id
-#   body = {
-#     properties = {
-#       pattern = each.value.pattern
-#       isRegex = try(each.value.isRegex, false)
-#     }
-#   }
-#
-#   response_export_values = ["*"]
-#   depends_on             = [azapi_resource.content_safety_blocklist]
-# }
+resource "azapi_resource" "content_safety_blocklist_item" {
+  for_each  = local.blocklist_items
+  type      = "Microsoft.CognitiveServices/accounts/raiBlocklists/raiBlocklistItems@2025-06-01"
+  # Generate unique name using MD5 hash of the pattern (truncated to 12 chars)
+  name      = format("item-%s", substr(md5(each.value.pattern), 0, 12))
+  parent_id = azapi_resource.content_safety_blocklist[each.value.name].id
+  body = {
+    properties = {
+      pattern = each.value.pattern
+      isRegex = try(each.value.isRegex, false)
+    }
+  }
+
+  response_export_values = ["*"]
+  depends_on             = [azapi_resource.content_safety_blocklist]
+}
 
 ########################################
 # RBAC Role Assignment
